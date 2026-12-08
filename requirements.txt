@@ -1,0 +1,12 @@
+# Python 3.11+. scikit-learn and skops are pinned because the released .skops files
+# should be loaded with the version they were saved with. The rest are lower bounds
+# so torch can resolve on any OS/GPU.
+scikit-learn==1.9.1
+skops==0.16.0
+numpy>=2.0
+pandas>=2.2
+torch>=2.3
+torchvision>=0.18
+medmnist>=3.0
+streamlit>=1.40
+pillow>=10
