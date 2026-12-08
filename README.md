@@ -8,9 +8,9 @@ Seven models, one repo: a shared **train → evaluate → export** pipeline, a m
 | House price | California Housing, 1990 census | Gradient-boosted trees | MAE $30.7k vs $87.4k baseline, R² 0.84 | [card](models/house_price/MODEL_CARD.md) |
 | Breast cancer | Wisconsin Diagnostic (569) | Logistic regression | AUC 0.996, malignant recall 0.98 (1 of 42 missed) at a CV-chosen threshold | [card](models/breast_cancer/MODEL_CARD.md) |
 | Heart disease | UCI Cleveland (303) | Logistic regression | CV AUC 0.91 ± 0.02, recall 1.00 / specificity 0.61 at a CV-chosen threshold | [card](models/heart_disease/MODEL_CARD.md) |
-| Pneumonia | PneumoniaMNIST (5.9k X-rays) | Fine-tuned ResNet-18, 64 px | *run `make pneumonia`* | [card](models/pneumonia/MODEL_CARD.md) |
-| Skin lesion | DermaMNIST / HAM10000 (10k) | Fine-tuned ResNet-18, 64 px | *run `make skin_lesion`* | [card](models/skin_lesion/MODEL_CARD.md) |
-| Diabetic retinopathy | RetinaMNIST / DeepDRiD (1.6k) | Fine-tuned ResNet-18, 64 px | *run `make retinopathy`* | [card](models/retinopathy/MODEL_CARD.md) |
+| Pneumonia | PneumoniaMNIST (5.9k X-rays) | Fine-tuned ResNet-18, 64 px | AUC 0.990, pneumonia recall 0.997, normal recall 0.77 | [card](models/pneumonia/MODEL_CARD.md) |
+| Skin lesion | DermaMNIST / HAM10000 (10k) | Fine-tuned ResNet-18, 64 px | AUC 0.951, balanced acc 0.74, melanoma recall 0.67 | [card](models/skin_lesion/MODEL_CARD.md) |
+| Diabetic retinopathy | RetinaMNIST / DeepDRiD (1.6k) | Fine-tuned ResNet-18, 64 px | AUC 0.765, accuracy 0.50, QW kappa 0.58 | [card](models/retinopathy/MODEL_CARD.md) |
 
 Medical models are educational demos, not diagnostic tools. Each card says where its model breaks.
 
@@ -19,9 +19,9 @@ Medical models are educational demos, not diagnostic tools. Each card says where
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-make tabular        # trains the 4 tabular models in under a minute
+make tabular        # trains the 4 tabular models (a few minutes)
 make check          # 30-second check that every pipeline runs, no downloads
-make images         # fine-tunes the 3 image models, ~10 min on a 4-core CPU
+make images         # fine-tunes the 3 image models, ~30 min on an Apple-silicon laptop
 make app            # streamlit run app.py
 ```
 

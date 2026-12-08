@@ -6,12 +6,32 @@
 
 ## Results
 
-**Not trained yet.** Run `make pneumonia`; the test metrics (AUC, accuracy, balanced accuracy, per-class recall, confusion matrix) are written to `artifacts/pneumonia/metrics.json`. Copy them here.
+Test set (624 images). ResNet-18 ImageNet-pretrained, 64 px, 8 epochs, trained on Apple MPS; best epoch chosen by validation AUC (best val AUC 0.998).
+
+| Metric | Value |
+|---|---|
+| ROC AUC | 0.990 |
+| Accuracy | 0.910 |
+| Balanced accuracy | 0.881 |
+
+| Class | Recall |
+|---|---|
+| normal | 0.765 |
+| pneumonia | 0.997 |
+
+Confusion matrix (rows = true, columns = predicted):
+
+| true \ pred | normal | pneumonia |
+|---|---|---|
+| **normal** | 179 | 55 |
+| **pneumonia** | 1 | 389 |
+
+Flags 55 of 234 normal X-rays as pneumonia (specificity 0.77), because predictions use argmax with no tuned decision threshold. Missing pneumonia is rarer (1 of 390).
 
 For context, the MedMNIST v2 paper reports test AUC ≈0.94-0.96 for ResNet-18 trained from scratch, so landing in that range is normal.
 
 ## Limitations
 - All images are of children aged 1-5 from one hospital in Guangzhou. Expect it to fail on adult or portable X-rays.
 - The classes are imbalanced (~74% pneumonia in train); look at specificity, not only recall.
-- Small images (64 px) throw away detail a clinician would use. Trained on a CPU with a small backbone, so this is a demonstration of the pipeline, not a competitive model.
+- Small images (64 px) throw away detail a clinician would use. Small backbone and short training, so this is a demonstration of the pipeline, not a competitive model.
 - Not a medical device. Educational use only.
